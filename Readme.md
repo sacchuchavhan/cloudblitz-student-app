@@ -119,4 +119,15 @@ CREATE TABLE `students` (
 #test hh
 ###2121
 #### new change
+---
 
+## Screenshots
+
+### 1. EC2 Instance Setup
+![EC2 Setup](assets/Screenshot%202026-12-14%20182654.png)
+
+### 2. Docker Deployment
+![Docker Deployment](assets/Screenshot%202026-12-14%20182810.png)
+
+### 3. Application Running
+![Application Running](assets/Screenshot%202026-12-14%20182838.png)
