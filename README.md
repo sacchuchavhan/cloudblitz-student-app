@@ -119,3 +119,19 @@ CREATE TABLE `students` (
 #test hh
 ###2121
 #### new change
+
+---
+
+## Student Application Screenshots
+
+### 1. Student Registration Page
+
+![Student Registration](./assets/Screenshot%202026-12-14%20182654.png)
+
+### 2. Student Management Dashboard
+
+![Student Dashboard](./assets/Screenshot%202026-12-14%20182810.png)
+
+### 3. Student Records Page
+
+![Student Records](./assets/Screenshot%202026-12-14%20182838.png)
