@@ -26,6 +26,10 @@ if [ ! -f .env ]; then
     echo ".env file created successfully........................."
 fi
 
+echo "Docker installation command.........................."
+apt update
+apt install docker.io -y
+
 echo "Building Docker images....................................."
 docker compose build
 
