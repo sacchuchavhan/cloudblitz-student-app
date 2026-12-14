@@ -126,12 +126,12 @@ new change
 
 ### 1. Student Registration Page
 
-![Student Registration Page](assets/Screenshot%202026-12-14%20182654.png)
+![Student Registration Page](./assets/Screenshot%202026-12-14%20182654.png)
 
 ### 2. Student Management Dashboard
 
-![Student Management Dashboard](assets/Screenshot%202026-12-14%20182810.png)
+![Student Management Dashboard](./assets/Screenshot%202026-12-14%20182810.png)
 
 ### 3. Student Records Page
 
-![Student Records Page](assets/Screenshot%202026-12-14%20182838.png)
+![Student Records Page](./assets/Screenshot%202026-12-14%20182838.png)
