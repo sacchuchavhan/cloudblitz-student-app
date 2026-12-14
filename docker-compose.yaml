@@ -1,0 +1,24 @@
+
+services:
+  backend:
+    build: ./backend
+    container_name: student-backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://database-1.c2rwa6mqo7g5.us-east-1.rds.amazonaws.com:3306/student_db
+      DB_USERNAME: admin
+      DB_PASSWORD: ${DB_PASSWORD}
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://3.86.238.133:8080/api
+    container_name: student-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
