@@ -30,6 +30,9 @@ echo "Docker installation command.........................."
 apt update
 apt install docker.io -y
 
+echo "Docker compose installation........................"
+apt install -y docker-compose-plugin
+
 echo "Building Docker images....................................."
 docker compose build
 
