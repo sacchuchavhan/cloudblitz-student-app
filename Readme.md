@@ -116,18 +116,22 @@ CREATE TABLE `students` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 ```
-#test hh
-###2121
-#### new change
+#test hh ###2121
+
+new change
+
 ---
 
-## Screenshots
+## Student Application Screenshots
 
-### 1. EC2 Instance Setup
-![EC2 Setup](assets/Screenshot%202026-12-14%20182654.png)
+### 1. Student Registration Page
 
-### 2. Docker Deployment
-![Docker Deployment](assets/Screenshot%202026-12-14%20182810.png)
+![Student Registration Page](assets/Screenshot%202026-12-14%20182654.png)
 
-### 3. Application Running
-![Application Running](assets/Screenshot%202026-12-14%20182838.png)
+### 2. Student Management Dashboard
+
+![Student Management Dashboard](assets/Screenshot%202026-12-14%20182810.png)
+
+### 3. Student Records Page
+
+![Student Records Page](assets/Screenshot%202026-12-14%20182838.png)
