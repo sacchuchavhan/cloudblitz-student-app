@@ -1,23 +1,39 @@
+
 #!/bin/bash
 
 set -e
 
-echo "Starting deployment..."
+echo "<<<<<<<<<<<<<<CLOUD BLITZ STUDENT APP DEPLOYMENT>>>>>>>>>>>>>>>>>"
 
-cd /root/cloudblitz-student-app
+cd "$(dirname "$0")"
+
+echo "Checking environment configuration.........................."
 
 if [ ! -f .env ]; then
-    echo "ERROR: .env file not found!"
-    exit 1
+    echo ".env file not found!"
+    read -rsp "Enter your RDS database password: " DB_PASSWORD
+    echo
+
+    if [ -z "$DB_PASSWORD" ]; then
+        echo "ERROR: Password cannot be empty!"
+        exit 1
+    fi
+
+    printf 'DB_PASSWORD=%s\n' "$DB_PASSWORD" > .env
+    chmod 600 .env
+    unset DB_PASSWORD
+
+    echo ".env file created successfully........................."
 fi
 
-echo "Building Docker images..."
+echo "Building Docker images....................................."
 docker compose build
 
-echo "Starting containers..."
+echo "Starting application containers.............................."
 docker compose up -d
 
-echo "Checking containers..."
+echo "Checking container status......................................"
 docker compose ps
 
-echo "Deployment completed successfully!"
+echo " DEPLOYMENT COMPLETED................................................"
+
