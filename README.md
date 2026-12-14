@@ -135,3 +135,39 @@ CREATE TABLE `students` (
 ### 3. Student Records Page
 
 ![Student Records](./assets/Screenshot%202026-12-14%20182838.png)
+
+## Automated Deployment Using deploy.sh
+
+The `deploy.sh` script automates the deployment of the Cloud Blitz Student App on AWS EC2.
+
+### Deployment Script Features
+- Checks and creates `.env` file.
+- Securely accepts the RDS database password.
+- Installs Docker and Docker Compose.
+- Builds Docker images.
+- Starts application containers.
+- Displays container status.
+
+### Deployment Commands
+
+```bash
+# Give execution permission
+chmod +x deploy.sh
+
+# Check script syntax
+bash -n deploy.sh
+
+# Run automated deployment
+./deploy.sh
+
+# Check running containers
+docker compose ps
+```
+
+### Application Access
+
+```text
+http://YOUR_EC2_PUBLIC_IP
+```
+
+**Result:** Application successfully deployed using a single Bash automation script.
