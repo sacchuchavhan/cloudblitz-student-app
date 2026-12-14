@@ -26,12 +26,17 @@ if [ ! -f .env ]; then
     echo ".env file created successfully........................."
 fi
 
-echo "Docker installation command................................."
-apt update
-apt install docker.io -y
+echo "Installing Docker and Docker Compose...................."
+sudo apt update
+sudo apt install -y docker.io docker-compose-v2
 
-echo "Installing Docker Engine and Compose........................"
-sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+echo "Starting Docker service................................."
+sudo systemctl enable docker
+sudo systemctl start docker
+
+echo "Checking Docker versions................................"
+docker --version
+docker compose version
 
 echo "Building Docker images....................................."
 docker compose build
