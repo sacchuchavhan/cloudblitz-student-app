@@ -1,128 +1,123 @@
-# MariaDB Setup and Configuration Guide for Windows
+# Cloud Blitz Student App
 
-This guide explains how to set up MariaDB, create a database, and import data from a SQL file on a Windows system.
+A full-stack Student Management Application built using React, Spring Boot, SQLite, and Docker.
 
-## 1. Installing MariaDB
+## 1. Project Overview
 
-Download and Install MariaDB
+Cloud Blitz Student App is a web-based application that allows users to register and manage student records.
 
-Visit the MariaDB download page.
+### Technologies Used
 
-Select the appropriate version for Windows and download the installer.
+- **Frontend:** React, Vite, Nginx
+- **Backend:** Java 17, Spring Boot 3.3.5
+- **Database:** SQLite
+- **Containerization:** Docker, Docker Compose
+- **Cloud Platform:** AWS EC2
+- **Deployment:** Automated Bash Script
 
-Run the installer and follow the prompts. Choose the default options unless you need custom configurations.
+## 2. Project Architecture
 
-Start MariaDB Service
+The application uses a three-component architecture:
 
-After installation, the MariaDB service should be running automatically. To verify, follow these steps:
+1. React frontend served through Nginx.
+2. Spring Boot backend handles application APIs.
+3. SQLite stores student records locally.
 
-Open the Command Prompt as an Administrator.
-Type the following command to check if the MariaDB service is running:
+Docker Compose manages the frontend and backend containers.
 
-```bash
-net start MariaDB
+## 3. Database Configuration
 
-```
+This project uses SQLite instead of an external database server.
 
-If the service is not running, you can start it using:
+- Database file: `/data/student.db`
+- Database type: SQLite
+- Hibernate automatically creates and updates tables.
+- Docker named volume `student-data` stores database data persistently.
 
-```bash
+The database is created automatically when the backend starts. No manual database installation or creation is required.
 
-net start MariaDB
+**Important:** Do not use `docker compose down -v` unless you intentionally want to delete the database volume and its stored records.
 
-```
+## 4. AWS EC2 Deployment
 
-## 2. Securing MariaDB
-
-Open the Command Prompt as Administrator and run the following command to secure your installation:
-
-```bash
-
-mysql_secure_installation
-```
-
-Follow the prompts to:
-Set a root password.
-Remove insecure default users and test databases.
-Disable remote root login.
-
-## 3. Setting Up the Database
-
-Open Command Prompt as Administrator and login to MariaDB:
+### Step 1: Clone Repository
 
 ```bash
+git clone https://github.com/sacchuchavhan/cloudblitz-student-app.git
 
-mysql -u root -p
+cd cloudblitz-student-app
 ```
 
-Enter the root password when prompted.
-
-Create a new database and user:
-
-```sql
-
-CREATE DATABASE student_db;
-GRANT ALL PRIVILEGES ON springbackend.* TO 'username'@'localhost' IDENTIFIED BY 'your_password';
-Replace username and your_password with your desired username and password.
-```
-
-Exit MariaDB:
-
-```sql
-
-EXIT;
-```
-
-## 4. Importing the Database
-
-To import an SQL file into your new database, use the following command: Open Command Prompt as Administrator and run:
+### Step 2: Give Execute Permission
 
 ```bash
-
-mysql -u username -p student_db < C:\path\to\student_db.sql
+chmod +x deploy.sh
 ```
 
-Replace C:\path\to\springbackend.sql with the actual path to your SQL file.
-
-Verify the database import by logging back into MariaDB:
+### Step 3: Run Automated Deployment
 
 ```bash
-
-mysql -u username -p
+./deploy.sh
 ```
 
-Run the following commands to check if the database and tables have been created correctly:
+The deployment script automatically:
 
-```sql
+- Detects the EC2 Public IP.
+- Installs Docker and Docker Compose.
+- Starts the Docker service.
+- Builds frontend and backend Docker images.
+- Starts application containers.
+- Displays container status and application URLs.
 
-SHOW DATABASES;
-USE student_db;
-SHOW TABLES;
-SELECT * FROM tbl_workers;
+### Step 4: Access Application
+
+Open the EC2 Public IP in your browser:
+
+```text
+http://YOUR_EC2_PUBLIC_IP
 ```
 
-Query for table schema
+Backend URL:
 
-```sql
-CREATE TABLE `students` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) DEFAULT NULL,
-  `email` varchar(255) DEFAULT NULL,
-  `course` varchar(255) DEFAULT NULL,
-  `student_class` varchar(255) DEFAULT NULL,
-  `percentage` double DEFAULT NULL,
-  `branch` varchar(255) DEFAULT NULL,
-  `mobile_number` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+```text
+http://YOUR_EC2_PUBLIC_IP:8080
 ```
-#test hh ###2121
 
-new change
+## 5. Docker Commands
 
----
+Check running containers:
 
-## Student Application Screenshots
+```bash
+docker compose ps
+```
+
+View backend logs:
+
+```bash
+docker compose logs backend
+```
+
+View frontend logs:
+
+```bash
+docker compose logs frontend
+```
+
+Restart application:
+
+```bash
+docker compose restart
+```
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+**Note:** `docker compose down` does not delete the named SQLite volume. Student records remain stored.
+
+## 6. Student Application Screenshots
 
 ### 1. Student Registration Page
 
@@ -135,3 +130,4 @@ new change
 ### 3. Student Records Page
 
 ![Student Records Page](./assets/Screenshot%202026-12-14%20182838.png)
+
