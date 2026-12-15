@@ -9,22 +9,18 @@ cd "$(dirname "$0")"
 
 echo "Checking environment configuration.........................."
 
-if [ ! -f .env ]; then
-    echo ".env file not found!"
-    read -rsp "Enter your RDS database password: " DB_PASSWORD
-    echo
+echo "Detecting EC2 Public IP................................."
 
-    if [ -z "$DB_PASSWORD" ]; then
-        echo "ERROR: Password cannot be empty!"
-        exit 1
-    fi
+EC2_PUBLIC_IP=$(curl -fsS https://checkip.amazonaws.com)
 
-    printf 'DB_PASSWORD=%s\n' "$DB_PASSWORD" > .env
-    chmod 600 .env
-    unset DB_PASSWORD
-
-    echo ".env file created successfully........................."
+if [ -z "$EC2_PUBLIC_IP" ]; then
+    echo "ERROR: Unable to detect Public IP"
+    exit 1
 fi
+
+export EC2_PUBLIC_IP
+
+echo "Public IP: $EC2_PUBLIC_IP"
 
 echo "Installing Docker and Docker Compose...................."
 sudo apt update
@@ -46,6 +42,10 @@ docker compose up -d
 
 echo "Checking container status......................................"
 docker compose ps
+
+echo "Application URL: http://${EC2_PUBLIC_IP}"
+echo "Backend URL: http://${EC2_PUBLIC_IP}:8080"
+echo "Database: SQLite"
 
 echo " DEPLOYMENT COMPLETED................................................"
 
